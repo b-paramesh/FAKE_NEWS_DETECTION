@@ -1,0 +1,10 @@
+{
+  "vocab_size": 124,
+  "max_sequence_length": 300,
+  "embedding_dim": 128,
+  "total_words_in_corpus": 123,
+  "mean_seq_length": 13.6,
+  "median_seq_length": 14.0,
+  "max_seq_length": 15,
+  "percentile_95": 15.0
+}
