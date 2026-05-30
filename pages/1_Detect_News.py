@@ -372,18 +372,17 @@ with col_result:
 st.markdown("---")
 st.markdown("### 📌 Try Sample Articles")
 
+def set_news_input(text):
+    st.session_state.news_input = text
+
 sample_col1, sample_col2 = st.columns(2)
 
 with sample_col1:
     st.markdown("**🟢 Sample Real News**")
     sample_real = """WASHINGTON (Reuters) - The U.S. economy added 228,000 jobs in November, beating economists' expectations, while the unemployment rate held steady at 4.1 percent, the Labor Department said on Friday. The report showed continued strength in the labor market, with job gains across multiple sectors including healthcare, professional services, and manufacturing. Average hourly earnings rose 0.2 percent in November after increasing 0.1 percent in October."""
-    if st.button("Load Real Sample", key="load_real"):
-        st.session_state.news_input = sample_real
-        st.rerun()
+    st.button("Load Real Sample", key="load_real", on_click=set_news_input, args=(sample_real,))
 
 with sample_col2:
     st.markdown("**🔴 Sample Fake News**")
     sample_fake = """BREAKING: Scientists have confirmed that the moon is actually made of cheese. NASA has been hiding this fact for decades, but a whistleblower inside the agency has finally come forward with classified documents proving the cover-up. The documents show that every moon mission was actually a cheese collection operation, and the samples brought back were processed and sold to major dairy companies."""
-    if st.button("Load Fake Sample", key="load_fake"):
-        st.session_state.news_input = sample_fake
-        st.rerun()
+    st.button("Load Fake Sample", key="load_fake", on_click=set_news_input, args=(sample_fake,))

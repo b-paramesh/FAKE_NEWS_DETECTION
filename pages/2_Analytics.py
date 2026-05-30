@@ -141,20 +141,34 @@ st.markdown("### 📋 Dataset Overview")
 
 stats_col1, stats_col2, stats_col3, stats_col4 = st.columns(4)
 
+def safe_format(val):
+    try:
+        return f"{int(val):,}"
+    except (ValueError, TypeError):
+        return str(val)
+
 shape = analysis.get('shape', [0, 0])
 total = shape[0] if isinstance(shape, list) else 0
 
 with stats_col1:
-    st.metric("Total Articles", f"{total:,}")
+    st.metric("Total Articles", safe_format(total))
 with stats_col2:
     dupes = analysis.get('total_duplicates', 0)
-    st.metric("Duplicates", f"{dupes:,}")
+    st.metric("Duplicates", safe_format(dupes))
 with stats_col3:
-    missing = sum(v for v in analysis.get('missing_values', {}).values())
-    st.metric("Missing Values", f"{missing:,}")
+    missing_vals = analysis.get('missing_values', {})
+    if isinstance(missing_vals, dict):
+        try:
+            missing = sum(int(v) for v in missing_vals.values())
+        except (ValueError, TypeError):
+            missing = 0
+    else:
+        missing = 0
+    st.metric("Missing Values", safe_format(missing))
 with stats_col4:
-    cols = len(analysis.get('columns', []))
-    st.metric("Features", f"{cols}")
+    cols = analysis.get('columns', [])
+    cols_len = len(cols) if isinstance(cols, list) else 0
+    st.metric("Features", safe_format(cols_len))
 
 # ============================================================
 # Class Distribution
