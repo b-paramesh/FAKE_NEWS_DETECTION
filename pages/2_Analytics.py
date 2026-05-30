@@ -217,8 +217,14 @@ with chart_col2:
         
         # Create a histogram-like bar chart from stats
         categories = ['Min', 'Mean', 'Median', 'Max']
-        vals = [stats.get('min', 0), stats.get('mean', 0), 
-                stats.get('median', 0), stats.get('max', 0)]
+        def safe_float(val):
+            try:
+                return float(val) if val is not None else 0.0
+            except (ValueError, TypeError):
+                return 0.0
+                
+        vals = [safe_float(stats.get('min', 0)), safe_float(stats.get('mean', 0)), 
+                safe_float(stats.get('median', 0)), safe_float(stats.get('max', 0))]
         
         fig = go.Figure(data=[go.Bar(
             x=categories,
@@ -484,10 +490,10 @@ if data.get('vectorization'):
     v_col1, v_col2, v_col3, v_col4 = st.columns(4)
     
     with v_col1:
-        st.metric("Vocabulary Size", f"{vec.get('vocab_size', 0):,}")
+        st.metric("Vocabulary Size", safe_format(vec.get('vocab_size', 0)))
     with v_col2:
-        st.metric("Max Seq Length", f"{vec.get('max_sequence_length', 0):,}")
+        st.metric("Max Seq Length", safe_format(vec.get('max_sequence_length', 0)))
     with v_col3:
-        st.metric("Mean Seq Length", f"{vec.get('mean_seq_length', 0):,.0f}")
+        st.metric("Mean Seq Length", safe_format(vec.get('mean_seq_length', 0)))
     with v_col4:
-        st.metric("95th Percentile", f"{vec.get('percentile_95', 0):,.0f}")
+        st.metric("95th Percentile", safe_format(vec.get('percentile_95', 0)))
